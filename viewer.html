@@ -7,7 +7,9 @@
 <!--
   VIEWER PUBBLICO
   ----------------
-  Legge `sectors.json` (nella stessa cartella di questa pagina):
+  Legge l'elenco dei settori di una falesia. Di solito si arriva qui da falesie.html con
+  l'indirizzo  viewer.html?f=<id-falesia>  e il file dei settori è indicato in falesie.json
+  (campo "sectors"). Senza ?f= legge `sectors.json` nella stessa cartella. Formato:
 
   {
     "title": "Falesia di Esempio",
@@ -41,6 +43,9 @@
   body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; }
   header { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; padding: 12px 16px; border-bottom: 1px solid var(--border); background: var(--panel); }
   header h1 { font-size: 18px; margin: 0; }
+  .head-left { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+  .back { color: var(--text); text-decoration: none; font-size: 14px; padding: 6px 12px; border: 1px solid var(--border); border-radius: 999px; background: #2a3238; white-space: nowrap; }
+  .back:hover, .back:focus-visible { background: var(--accent); color: #111; border-color: transparent; outline: none; }
   .tabs { display: flex; flex-wrap: wrap; gap: 6px; }
   .tabs button { font: inherit; color: var(--text); background: #2a3238; border: 1px solid var(--border); padding: 6px 12px; border-radius: 999px; cursor: pointer; }
   .tabs button:hover { background: #343d44; }
@@ -89,7 +94,10 @@
 <body>
 
 <header>
-  <h1 id="title">Falesia</h1>
+  <div class="head-left">
+    <a class="back" href="falesie.html">← Falesie</a>
+    <h1 id="title">Falesia</h1>
+  </div>
   <nav class="tabs" id="tabs" aria-label="Settori"></nav>
 </header>
 <div class="banner" id="banner" hidden></div>
@@ -346,8 +354,19 @@ function demoConfig() {
 
 /* ---------- avvio ---------- */
 (async function init() {
+  // quale falesia? ?f=<id> -> cerco il file dei settori in falesie.json; altrimenti sectors.json
+  let file = 'sectors.json', cragName = '';
+  const cragId = new URLSearchParams(location.search).get('f');
+  if (cragId) {
+    try {
+      const fr = await fetch('falesie.json', { cache: 'no-cache' });
+      const fj = await fr.json();
+      const c = (fj.crags || []).find(x => x.id === cragId);
+      if (c) { cragName = c.name || ''; if (c.sectors) file = c.sectors; }
+    } catch (e) { /* uso sectors.json */ }
+  }
   try {
-    const r = await fetch('sectors.json', { cache: 'no-cache' });
+    const r = await fetch(file, { cache: 'no-cache' });
     if (!r.ok) throw new Error(r.status);
     cfg = await r.json();
     if (!cfg.sectors || !cfg.sectors.length) throw new Error('empty');
@@ -356,10 +375,10 @@ function demoConfig() {
     const b = $('banner');
     b.hidden = false;
     b.textContent = location.protocol === 'file:'
-      ? 'Modalità demo: la pagina è aperta da file locale e il browser non permette di leggere sectors.json. Servila da un server web (es. "python3 -m http.server") per usare i tuoi dati.'
-      : 'Modalità demo: sectors.json non trovato nella stessa cartella di questa pagina.';
+      ? 'Modalità demo: la pagina è aperta da file locale e il browser non permette di leggere ' + file + '. Servila da un server web (es. "python3 -m http.server") per usare i tuoi dati.'
+      : 'Modalità demo: ' + file + ' non trovato nella stessa cartella di questa pagina.';
   }
-  $('title').textContent = cfg.title || 'Falesia';
+  $('title').textContent = cragName || cfg.title || 'Falesia';
   buildTabs();
   const wanted = location.hash.slice(1);
   let idx = cfg.sectors.findIndex(s => slugify(s.name) === wanted);

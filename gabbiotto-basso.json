@@ -1,0 +1,232 @@
+{
+  "version": 2,
+  "autoNumbering": true,
+  "name": "Gabbiotto Basso",
+  "image": {
+    "width": 1600,
+    "height": 900
+  },
+  "fields": [
+    {
+      "key": "grade",
+      "label": "Grado",
+      "type": "text",
+      "suffix": "",
+      "options": [],
+      "badge": true,
+      "tooltip": true
+    },
+    {
+      "key": "length",
+      "label": "Lunghezza",
+      "type": "number",
+      "suffix": "m",
+      "options": [],
+      "badge": false,
+      "tooltip": true
+    },
+    {
+      "key": "bolts",
+      "label": "Fix",
+      "type": "number",
+      "suffix": "",
+      "options": [],
+      "badge": false,
+      "tooltip": true
+    },
+    {
+      "key": "notes",
+      "label": "Note",
+      "type": "textarea",
+      "suffix": "",
+      "options": [],
+      "badge": false,
+      "tooltip": true
+    }
+  ],
+  "routes": [
+    {
+      "name": "Diapason",
+      "data": {
+        "grade": "6b+",
+        "length": 16,
+        "bolts": "",
+        "notes": ""
+      },
+      "points": [
+        [
+          359,
+          637
+        ],
+        [
+          368,
+          560
+        ],
+        [
+          375,
+          505
+        ],
+        [
+          372,
+          468
+        ],
+        [
+          375,
+          391
+        ]
+      ]
+    },
+    {
+      "name": "Topa di montagna",
+      "data": {
+        "grade": "6b+",
+        "length": 18,
+        "bolts": "",
+        "notes": ""
+      },
+      "points": [
+        [
+          431,
+          691
+        ],
+        [
+          433,
+          632
+        ],
+        [
+          429,
+          590
+        ],
+        [
+          412,
+          532
+        ],
+        [
+          410,
+          476
+        ],
+        [
+          429,
+          433
+        ],
+        [
+          436,
+          387
+        ],
+        [
+          429,
+          350
+        ]
+      ]
+    },
+    {
+      "name": "Via di Andrea",
+      "data": {
+        "grade": "6b+",
+        "length": 15,
+        "bolts": "",
+        "notes": ""
+      },
+      "points": [
+        [
+          465,
+          703
+        ],
+        [
+          469,
+          645
+        ],
+        [
+          461,
+          569
+        ],
+        [
+          459,
+          507
+        ],
+        [
+          462,
+          430
+        ]
+      ]
+    },
+    {
+      "name": "Disco volante",
+      "data": {
+        "grade": "6b",
+        "length": 20,
+        "bolts": "",
+        "notes": ""
+      },
+      "points": [
+        [
+          595,
+          694
+        ],
+        [
+          601,
+          630
+        ],
+        [
+          607,
+          560
+        ],
+        [
+          626,
+          491
+        ],
+        [
+          617,
+          451
+        ],
+        [
+          626,
+          382
+        ]
+      ]
+    },
+    {
+      "name": "Lapo el can",
+      "data": {
+        "grade": "6c+/7a",
+        "length": 20,
+        "bolts": "",
+        "notes": ""
+      },
+      "points": [
+        [
+          678,
+          724
+        ],
+        [
+          679,
+          648
+        ],
+        [
+          660,
+          567
+        ],
+        [
+          654,
+          523
+        ],
+        [
+          669,
+          481
+        ],
+        [
+          683,
+          455
+        ],
+        [
+          679,
+          426
+        ],
+        [
+          674,
+          382
+        ]
+      ]
+    }
+  ]
+}

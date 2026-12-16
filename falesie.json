@@ -1,0 +1,34 @@
+{
+  "title": "Le falesie",
+  "crags": [
+    {
+      "id": "gabbiotto",
+      "name": "Gabbiotto",
+      "description": "Valida alternativa alla classica falesia del Gabbio.",
+      "access": "Come arrivare: stesso parcheggio del Gabbio. entrare nel paesino e dove inizia il sentiero per il Gabbio, che svolta a destra, proseguire dritti e seguire i tornanti, fino ad arrivare  ad un punto panoramico in cui si cambia versante.\nDa qui in piano per circa 300 metri fino ad una piccola frana (ometto). Svoltare nettamente a destra e seguire la traccia passando sotto un muretto con vie pre-esistenti. 15 minuti dalla macchina.",
+      "sectors": "sectors.json",
+      "gps": { "lat": 42.632506757959824, "lng": 12.782024386007233 }, 
+      "parking": { "lat": 42.628456805629895, "lng": 12.78298723784267 }
+    },
+    {
+      "id": "esempio-1",
+      "name": "Falesia di esempio 1",
+      "description": "Falesia segnaposto: sostituisci o elimina questa voce.",
+      "access": "Come arrivare: da inserire.",
+      "sectors": null,
+      "gps": { "lat": 42.9, "lng": 12.1 },
+      "parking": null,
+      "placeholder": true
+    },
+    {
+      "id": "esempio-2",
+      "name": "Falesia di esempio 2",
+      "description": "Falesia segnaposto: sostituisci o elimina questa voce.",
+      "access": "Come arrivare: da inserire.",
+      "sectors": null,
+      "gps": { "lat": 43.90, "lng": 10.80 },
+      "parking": null,
+      "placeholder": true
+    }
+  ]
+}
